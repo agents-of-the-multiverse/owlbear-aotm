@@ -1,0 +1,81 @@
+:root {
+  --bg: #3d4051;
+  --bg2: #1e2231;
+  --text: #ffffff;
+  --text2: rgba(255, 255, 255, 0.7);
+  --primary: #bb99ff;
+  --primary-text: #000000;
+  --line: rgba(255, 255, 255, 0.14);
+  --ok: #7bd88f;
+  --bad: #ff8a80;
+  color-scheme: dark;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-mode="light"] { --line: rgba(0, 0, 0, 0.12); --ok: #1b7f37; --bad: #b3261e; color-scheme: light; }
+
+* { box-sizing: border-box; }
+/* Owlbear's paper colour, painted here: a transparent page whose colour scheme differs from
+   Owlbear's would get an opaque canvas from the browser. */
+html, body { margin: 0; background: var(--bg); color: var(--text); min-height: 100%; }
+main { padding: 12px 14px 16px; }
+h1 { font-size: 17px; margin: 0 0 8px; line-height: 1.2; }
+h2 { font-size: 13px; margin: 12px 0 6px; color: var(--text2); text-transform: uppercase; letter-spacing: .04em; }
+h3 { font-size: 12px; margin: 10px 0 4px; color: var(--text2); font-weight: 600; }
+p { margin: 6px 0; }
+a { color: var(--primary); }
+.muted { color: var(--text2); }
+.small { font-size: 12px; }
+.error { color: var(--bad); }
+.ok { color: var(--ok); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.box { border-top: 1px solid var(--line); padding: 8px 0; }
+
+button, select, input {
+  font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 10px;
+}
+select, input { background: var(--bg2); min-width: 0; }
+input[type="search"], input.mono { width: 100%; margin: 6px 0; }
+.mono { font-family: ui-monospace, monospace; font-size: 11px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--primary); }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); font-weight: 600; }
+button.wide { width: 100%; padding: 9px 10px; }
+button.small { padding: 3px 8px; font-size: 12px; }
+button.link { border: 0; padding: 4px 0; color: var(--primary); text-decoration: underline; }
+select { flex: 1; }
+
+.top { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.top h1 { margin: 0; }
+.logo { width: 22px; height: 22px; background: var(--bg2); border-radius: 6px; padding: 2px; }
+.code { font: 700 26px/1.2 ui-monospace, monospace; letter-spacing: .18em; text-align: center; padding: 10px; margin: 8px 0; border: 1px dashed var(--primary); border-radius: 10px; }
+
+.list { max-height: 360px; overflow: auto; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: 3px 0; text-align: left; }
+.choice .sub { font-size: 12px; color: var(--text2); }
+.choice.current { border-color: var(--primary); }
+
+.card-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.card-head h1 { margin: 0; }
+.portrait { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; background: var(--bg2); }
+.portrait.none { display: grid; place-items: center; font-size: 24px; font-weight: 700; color: var(--text2); }
+.tracks { display: grid; gap: 6px; margin: 6px 0; }
+.bar { height: 6px; border-radius: 3px; background: var(--bg2); overflow: hidden; margin-top: 2px; }
+.fill { height: 100%; background: var(--primary); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; display: flex; flex-direction: column; align-items: center; }
+.stat strong { font-size: 16px; }
+.stat span { font-size: 11px; color: var(--text2); text-align: center; }
+.conditions { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { font-size: 11px; border: 1px solid var(--bad); color: var(--bad); border-radius: 999px; padding: 1px 8px; }
+.rolls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.roll { display: flex; justify-content: space-between; gap: 6px; padding: 4px 8px; }
+.roll .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roll .badge { color: var(--text2); font-variant-numeric: tabular-nums; }
+.more summary { cursor: pointer; color: var(--primary); margin: 8px 0 2px; font-size: 13px; }
+.result { margin: 10px -14px 4px; padding: 0 14px; text-align: center; }
+/* The last roll stays in sight while the card scrolls. */
+.result:not(:empty) { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 6px 14px 8px; }
+.result .big { font-size: 32px; font-weight: 800; line-height: 1.1; }

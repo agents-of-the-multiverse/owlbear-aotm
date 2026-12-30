@@ -1,0 +1,17 @@
+{
+  "name": "Agents of the Multiverse",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "Agents of the Multiverse",
+  "icon": "/icon.svg",
+  "description": "Link tokens to your AOTM characters: a compact card with hit points, defence and tracks, and rolls that reach the party's live table.",
+  "homepage_url": "https://agents.ofthemultiverse.org",
+  "action": {
+    "title": "AOTM",
+    "icon": "/icon.svg",
+    "popover": "/index.html",
+    "width": 360,
+    "height": 520
+  },
+  "background_url": "/background.html"
+}

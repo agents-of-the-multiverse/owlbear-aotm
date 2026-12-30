@@ -1,0 +1,8 @@
+{
+  "issuer": "https://auth.fantasymaps.org",
+  "clientId": "336784454796257311",
+  "api": "https://aotm-api.fantasymaps.org/api",
+  "web": "https://agents.ofthemultiverse.org",
+  "templates": "https://agents.ofthemultiverse.org/assets/templates",
+  "auth": { "disabled": false }
+}
