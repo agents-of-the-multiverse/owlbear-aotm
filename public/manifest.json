@@ -4,7 +4,7 @@
   "manifest_version": 1,
   "author": "Agents of the Multiverse",
   "icon": "/icon.svg",
-  "description": "Link tokens to your AOTM characters: a compact card with hit points, defence and tracks, and rolls that reach the party's live table.",
+  "description": "Link tokens to AOTM characters: a card with hit points, defence and tracks, and rolls that reach the party's live table.",
   "homepage_url": "https://agents.ofthemultiverse.org",
   "action": {
     "title": "AOTM",
